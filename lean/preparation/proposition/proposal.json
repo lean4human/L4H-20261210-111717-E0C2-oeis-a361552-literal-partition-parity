@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the unique invertible series in $\\mathbb{Z}[[x]]$ that satisfies\n\n$$\n2x = \\sum_{k\\in\\mathbb{Z}} x^{k(3k+1)/2}\n\\left(A(x)^{3k}-A(x)^{-(3k+1)}\\right).\n$$",
+      "id": "literal-bilateral-equation",
+      "lean_fragment": "def HannaA361552.IsGeneratingSeries (A : (PowerSeries ℤ)ˣ) : Prop :=\n  HasSum\n    (fun k : ℤ => X ^ pentagonal (-k) *\n      ((↑(A ^ (3 * k)) : PowerSeries ℤ) -\n        (↑(A ^ (-(3 * k + 1))) : PowerSeries ℤ)))\n    (2 * X : PowerSeries ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All powers of $A$ are taken in the unit group of $\\mathbb{Z}[[x]]$. The bilateral sum is taken coefficient by coefficient. For each degree $N\\ge 0$, only finitely many summands can contribute, since $k(3k+1)/2\\ge |k|$ for every integer $k$.",
+      "id": "coefficientwise-support",
+      "lean_fragment": "def HannaA361552.IsGeneratingSeries (A : (PowerSeries ℤ)ˣ) : Prop :=\n  HasSum\n    (fun k : ℤ => X ^ pentagonal (-k) *\n      ((↑(A ^ (3 * k)) : PowerSeries ℤ) -\n        (↑(A ^ (-(3 * k + 1))) : PowerSeries ℤ)))\n    (2 * X : PowerSeries ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the unique invertible series in $\\mathbb{Z}[[x]]$ that satisfies",
+      "id": "existence-and-uniqueness",
+      "lean_fragment": "  ∃ A : (PowerSeries ℤ)ˣ,\n    HannaA361552.IsGeneratingSeries A ∧\n    constantCoeff (A : PowerSeries ℤ) = 1 ∧\n    (∀ B : (PowerSeries ℤ)ˣ, HannaA361552.IsGeneratingSeries B → B = A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equation gives $a(0)=1$. For every integer $n\\ge 1$, Hanna conjectured that $a(n)$ is even and",
+      "id": "constant-coefficient",
+      "lean_fragment": "  ∃ A : (PowerSeries ℤ)ˣ,\n    HannaA361552.IsGeneratingSeries A ∧\n    constantCoeff (A : PowerSeries ℤ) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equation gives $a(0)=1$. For every integer $n\\ge 1$, Hanna conjectured that $a(n)$ is even and",
+      "id": "positive-index-and-evenness",
+      "lean_fragment": "    ∀ n : ℤ, 1 ≤ n →\n      2 ∣ coeff n.toNat (A : PowerSeries ℤ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{a(n)}{2}\\equiv p(n-1)\\pmod 2,\n$$\n\nwhere $p(m)$ is the number of ordinary partitions of $m$ (OEIS A000041). In particular, $p(0)=1$ counts the empty partition.",
+      "id": "shifted-partition-congruence",
+      "lean_fragment": "    ∀ n : ℤ, 1 ≤ n →\n      2 ∣ coeff n.toNat (A : PowerSeries ℤ) ∧\n      (coeff n.toNat (A : PowerSeries ℤ) / 2) % 2 =\n        (Fintype.card (Nat.Partition (n - 1).toNat) : ℤ) % 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-37e081a14d785d8ee4fceb8caeadd9f861d4b0e2",
+  "reading": {
+    "en": {
+      "contribution": "The target states the original equation in the formal coefficient topology, specifies its unique integral unit, and records exact evenness and halved parity in every positive degree.",
+      "credit": "Paul D. Hanna is the credited proposer in OEIS A361552, revision 14, COMMENTS item two. TrureTuring supplies the separately cited fixed Lean resolution.",
+      "motivation": "Hanna’s conjecture connects the coefficient parity of a bilateral generating equation with the ordinary partition sequence.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the unique invertible series in $\\mathbb{Z}[[x]]$ that satisfies\n\n$$\n2x = \\sum_{k\\in\\mathbb{Z}} x^{k(3k+1)/2}\n\\left(A(x)^{3k}-A(x)^{-(3k+1)}\\right).\n$$\n\nThe equation gives $a(0)=1$. For every integer $n\\ge 1$, Hanna conjectured that $a(n)$ is even and\n\n$$\n\\frac{a(n)}{2}\\equiv p(n-1)\\pmod 2,\n$$\n\nwhere $p(m)$ is the number of ordinary partitions of $m$ (OEIS A000041). In particular, $p(0)=1$ counts the empty partition.",
+      "title": "Hanna’s ordinary partition parity conjecture for OEIS A361552"
+    },
+    "zh": {
+      "contribution": "目标在按系数的形式幂级数拓扑中写出双边方程，断言整系数单位解的存在性与唯一性，并逐个正次数断言偶性及折半后的同余。",
+      "credit": "猜想按 OEIS A361552 第 14 版 COMMENTS 第二条归于 Paul D. Hanna。完整形式化解答另归于所引固定提交的 TrureTuring 声明。",
+      "motivation": "Hanna 的猜想把双边方程所定义的级数系数与普通整数分拆数的奇偶性联系起来。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n$ 是 $\\mathbb{Z}[[x]]$ 中满足下式的唯一可逆级数。\n\n$$\n2x = \\sum_{k\\in\\mathbb{Z}} x^{k(3k+1)/2}\n\\left(A(x)^{3k}-A(x)^{-(3k+1)}\\right).\n$$\n\n方程给出 $a(0)=1$。Hanna 猜想，对每个整数 $n\\ge 1$，$a(n)$ 都是偶数，且\n\n$$\n\\frac{a(n)}{2}\\equiv p(n-1)\\pmod 2,\n$$\n\n其中 $p(m)$ 是 $m$ 的普通整数分拆数（OEIS A000041），$p(0)=1$ 对应唯一的空分拆。",
+      "title": "Hanna 关于 OEIS A361552 的普通分拆奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111717-E0C2-oeis-a361552-literal-partition-parity",
+  "review_scope": {
+    "boundary_cases": "At coefficient degree zero only k = 0 contributes, forcing a(0) = 1. The conjecture starts at n = 1, where p(0) counts the unique empty partition.",
+    "correspondence": {
+      "conclusion": "The fixed proposition exhibits the unique unit solution with constant one and proves both evenness and matching residues modulo two for its halved coefficient and partition count.",
+      "correspondence": "HasSum gives the bilateral equation in the coefficient topology. The exponent identity, integer divisibility, and cardinality definition preserve the source expressions and index shift.",
+      "definitions": "Use integral formal power series units, signed unit powers, the literal pentagonal exponent, the natural coefficient index, and the finite type of ordinary partitions.",
+      "hypotheses": "The defining equation runs over all integers in the coefficient topology. Parity takes an arbitrary integer n subject to 1 ≤ n. A competitor for uniqueness needs only the unit equation.",
+      "reviewer": "site-review-ALgg5kucVWj_UfHE_R-F5TikK9ap2OGxjYydQwyCXm0",
+      "scope": "Includes the generating-series obligations and the whole second conjecture. The first COMMENTS comparison with A359914 and the asymptotic assertion have separate coordinates.",
+      "source_statement": "OEIS A361552 revision 14, COMMENTS item two, gives evenness and halved coefficient parity against A000041(n−1) at every n ≥ 1. FORMULA (1) and EXAMPLE fix the defining series."
+    },
+    "dependencies": "The frozen file imports Mathlib and uses its coefficient topology, pentagonal exponents and Nat.Partition. The citation wrapper uses the separately pinned LiteralResolution and uniqueness of HasSum.",
+    "domains": "A is a unit of ℤ[[x]], k and n are signed integers, and the coefficient degrees and partition indices are natural numbers. The lower bound on n makes both index conversions exact.",
+    "nonvacuity": "The target asserts existence before quantifying competing solutions. The cited generatingUnit gives one actual solution, and the index domain includes n = 1.",
+    "preparer": "site-publication-37e081a14d785d8ee4fceb8caeadd9f861d4b0e2",
+    "reviewer": "site-review-ALgg5kucVWj_UfHE_R-F5TikK9ap2OGxjYydQwyCXm0",
+    "source_sha256": "3ec072088bd17d632a031d794837df76fae20998a7602f3fa8f3f9cfe0af74e7",
+    "target_digest": "baf0258d9f36f924ceaa75eef61fc5e46e2baad6e810837e4149b4902fc189d9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A361552, revision #14, COMMENTS (%C), second conjecture (a(n)/2 versus A000041(n−1), for n ≥ 1). The defining equation is FORMULA (%F) (1), and the indexing and initial expansion are under OFFSET and EXAMPLE.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited in OEIS A361552. TrureTuring’s fixed Lean theorem establishes the full bilateral equation, existence and uniqueness of its integral unit solution, and the conjectured parity at every positive index.",
+    "revision": "37e081a14d785d8ee4fceb8caeadd9f861d4b0e2",
+    "sha256": "3ec072088bd17d632a031d794837df76fae20998a7602f3fa8f3f9cfe0af74e7"
+  },
+  "source_digest": "3ec072088bd17d632a031d794837df76fae20998a7602f3fa8f3f9cfe0af74e7",
+  "sources": {
+    "README.md": {
+      "sha256": "3ec072088bd17d632a031d794837df76fae20998a7602f3fa8f3f9cfe0af74e7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\nopen scoped PowerSeries.WithPiTopology\n\n/-- The literal bilateral equation, with convergence coefficient by coefficient. -/\ndef HannaA361552.IsGeneratingSeries (A : (PowerSeries ℤ)ˣ) : Prop :=\n  HasSum\n    (fun k : ℤ => X ^ pentagonal (-k) *\n      ((↑(A ^ (3 * k)) : PowerSeries ℤ) -\n        (↑(A ^ (-(3 * k + 1))) : PowerSeries ℤ)))\n    (2 * X : PowerSeries ℤ)\n\n/-- The uniquely defined series has the conjectured parity in every positive degree. -/\ndef wishpool_target_prop : Prop :=\n  ∃ A : (PowerSeries ℤ)ˣ,\n    HannaA361552.IsGeneratingSeries A ∧\n    constantCoeff (A : PowerSeries ℤ) = 1 ∧\n    (∀ B : (PowerSeries ℤ)ˣ, HannaA361552.IsGeneratingSeries B → B = A) ∧\n    ∀ n : ℤ, 1 ≤ n →\n      2 ∣ coeff n.toNat (A : PowerSeries ℤ) ∧\n      (coeff n.toNat (A : PowerSeries ℤ) / 2) % 2 =\n        (Fintype.card (Nat.Partition (n - 1).toNat) : ℤ) % 2\n",
+    "state": "preparing",
+    "target_digest": "baf0258d9f36f924ceaa75eef61fc5e46e2baad6e810837e4149b4902fc189d9"
+  },
+  "target_id": "proposition"
+}
