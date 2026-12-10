@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111717-E0C2-oeis-a361552-literal-partition-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the unique invertible series in $\\mathbb{Z}[[x]]$ that satisfies\n\n$$\n2x = \\sum_{k\\in\\mathbb{Z}} x^{k(3k+1)/2}\n\\left(A(x)^{3k}-A(x)^{-(3k+1)}\\right).\n$$\n\nThe equation gives $a(0)=1$. For every integer $n\\ge 1$, Hanna conjectured that $a(n)$ is even and\n\n$$\n\\frac{a(n)}{2}\\equiv p(n-1)\\pmod 2,\n$$\n\nwhere $p(m)$ is the number of ordinary partitions of $m$ (OEIS A000041). In particular, $p(0)=1$ counts the empty partition.",
+          "title": "Hanna’s ordinary partition parity conjecture for OEIS A361552",
+          "value": "The conjecture identifies the parity of each halved positive-degree coefficient of a series defined by a bilateral equation with the parity of an ordinary partition number."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n$ 是 $\\mathbb{Z}[[x]]$ 中满足下式的唯一可逆级数。\n\n$$\n2x = \\sum_{k\\in\\mathbb{Z}} x^{k(3k+1)/2}\n\\left(A(x)^{3k}-A(x)^{-(3k+1)}\\right).\n$$\n\n方程给出 $a(0)=1$。Hanna 猜想，对每个整数 $n\\ge 1$，$a(n)$ 都是偶数，且\n\n$$\n\\frac{a(n)}{2}\\equiv p(n-1)\\pmod 2,\n$$\n\n其中 $p(m)$ 是 $m$ 的普通整数分拆数（OEIS A000041），$p(0)=1$ 对应唯一的空分拆。",
+          "title": "Hanna 关于 OEIS A361552 的普通分拆奇偶性猜想",
+          "value": "这条猜想把双边方程所定义级数的正次数项系数除以 2 后的奇偶性，与相应普通分拆数的奇偶性联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A361552, revision #14, COMMENTS (%C), second conjecture (a(n)/2 versus A000041(n−1), for n ≥ 1). The defining equation is FORMULA (%F) (1), and the indexing and initial expansion are under OFFSET and EXAMPLE.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited in OEIS A361552. TrureTuring’s fixed Lean theorem establishes the full bilateral equation, existence and uniqueness of its integral unit solution, and the conjectured parity at every positive index.",
+        "revision": "37e081a14d785d8ee4fceb8caeadd9f861d4b0e2",
+        "sha256": "3ec072088bd17d632a031d794837df76fae20998a7602f3fa8f3f9cfe0af74e7"
+      },
+      "state": "preparing",
+      "target_digest": "baf0258d9f36f924ceaa75eef61fc5e46e2baad6e810837e4149b4902fc189d9"
+    }
+  }
 }
