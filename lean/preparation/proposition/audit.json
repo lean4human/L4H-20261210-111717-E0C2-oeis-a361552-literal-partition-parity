@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The negative index k = −1 contributes at degree one or higher, k = 0 has exponent zero, and k = 1 has exponent two.",
+      "clause": "literal-bilateral-equation",
+      "conclusion": "The equation equates the entire sum to 2X, with subtraction in the source order. The exponent pentagonal (-k) is exactly k(3k+1)/2.",
+      "definitions": "An integral series with an inverse is represented by a unit of PowerSeries ℤ, and coercion places its integer powers in the series ring.",
+      "dependencies": "The target imports Mathlib and uses the power-series coefficient topology. The exact exponent identity is recorded in LiteralResolution.",
+      "hypotheses": "The original reciprocal powers require invertibility. The two integer exponents are 3k and the negative of the entire expression 3k+1.",
+      "nonvacuity": "The predicate is imposed on an explicit integral unit in the target. The fixed theorem supplies a witness satisfying the entire equation.",
+      "quantifiers": "The generating-function coefficients have natural degrees, while the bilateral summation runs over every signed integer k.",
+      "scope_and_credit": "This is Hanna’s FORMULA (1) of A361552 revision 14. It provides the defining equation for the second COMMENTS conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N = 0 the window is the singleton {0}. Both endpoints of larger windows are allowed, and terms within a window may still vanish.",
+      "clause": "coefficientwise-support",
+      "conclusion": "Each monomial has zero degree-N coefficient if |k| > N. Thus each coefficient of the full HasSum is computed by a finite sum.",
+      "definitions": "The topology opened by PowerSeries.WithPiTopology gives the coefficientwise HasSum interpretation. The degree window consists of k with |k| ≤ N.",
+      "dependencies": "The fixed result gives separate zero coefficients for both monomials outside the window and a HasSum identity for each unit.",
+      "hypotheses": "The bound k(3k+1)/2 ≥ |k| is valid for all integers. For positive k use 3k+1 ≥ 4, and for k = −j with j ≥ 1 use 3j−1 ≥ 2.",
+      "nonvacuity": "Every unit supplies such a coefficientwise sum, and the generating unit has the required value 2X in the fixed theorem.",
+      "quantifiers": "The coefficientwise reading applies at every natural degree N and accounts for all integers k in the bilateral sum.",
+      "scope_and_credit": "The support bound explains how to read the original bilateral expression. It is a consequence of the exponent and belongs to the interpretation of the equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The uniqueness comparison includes every coefficient and in particular degree zero. Both units are formal series over all natural degrees.",
+      "clause": "existence-and-uniqueness",
+      "conclusion": "There exists an integral unit solution, and every competing solution equals it. The fixed result supplies generatingUnit and equality to it.",
+      "definitions": "Both A and B use the identical predicate HannaA361552.IsGeneratingSeries, so equality identifies unit solutions of the literal equation.",
+      "dependencies": "The wrapper transports Original through the full HasSum identity. Uniqueness of sums then turns any competing HasSum back into Original.",
+      "hypotheses": "The competing B needs only invertibility and the equation. Its constant coefficient and its parity are unconstrained in the uniqueness premise.",
+      "nonvacuity": "The leading existential and equation in the target demand a witness, which the fixed result supplies through its Original generatingUnit conjunct.",
+      "quantifiers": "The existential quantifier selects one integral unit A. The following universal quantifier ranges over every unit B satisfying the same equation.",
+      "scope_and_credit": "Hanna’s named generating function specifies the series for the conjecture. The frozen target makes the existence and uniqueness of that reading explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All k different from zero have positive exponent and contribute zero in degree zero. The positive-degree parity assertion begins at degree one.",
+      "clause": "constant-coefficient",
+      "conclusion": "The right side 2X has constant coefficient zero. The k = 0 term forces the inverse constant coefficient to be one and hence a(0) = 1.",
+      "definitions": "In the ordinary generating series, a(0) is the degree-zero coefficient. The Lean field constantCoeff computes precisely this coefficient.",
+      "dependencies": "The fixed original_constant argument obtains the constant of the inverse from the equation, then uses the product of inverse units at constant degree.",
+      "hypotheses": "Invertibility supplies the inverse at the zero-index summand. The equation forces the constant coefficient without an additional normalization hypothesis.",
+      "nonvacuity": "The fixed witness is an original solution and inherits this equality. The displayed initial expansion also starts with constant term one.",
+      "quantifiers": "The constant-coefficient condition applies to the existential unit representing the series. The fixed theorem derives it for every original unit solution.",
+      "scope_and_credit": "This normalization follows from FORMULA (1) and agrees with OFFSET and EXAMPLE. The second COMMENTS conjecture addresses positive indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition includes n = 1, where the source example gives a(1) = 2, and excludes n = 0, where a(0) = 1.",
+      "clause": "positive-index-and-evenness",
+      "conclusion": "The proposition requires 2 to divide a(n) at every qualifying index. Integer division by two therefore gives its exact half in the congruence.",
+      "definitions": "On this domain n.toNat is the same index of the integral coefficient a(n) and preserves every positive index.",
+      "dependencies": "The target uses integer divisibility of the power series coefficient. The fixed coefficient_parity statement uses the same index and divisibility.",
+      "hypotheses": "The only additional premise for the parity clause is n ≥ 1. Evenness appears as an explicit conjunct on the integral coefficient.",
+      "nonvacuity": "The degree-one index satisfies the inequality, and the fixed theorem establishes evenness for its actual solution at every positive degree.",
+      "quantifiers": "For every signed integer n the premise is 1 ≤ n, exactly the source phrase for n greater than or equal to one.",
+      "scope_and_credit": "The evenness conjunct is stated explicitly in Hanna’s second COMMENTS item. Its threshold differs from the first item, which starts at n > 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the partition index is zero and the unique empty partition gives p(0) = 1. Degree zero of the original series lies outside this clause.",
+      "clause": "shifted-partition-congruence",
+      "conclusion": "Equality of the integer remainders modulo two expresses precisely a(n)/2 ≡ p(n−1) modulo two. The divisor and modulus are both two.",
+      "definitions": "The ordinary partition number p(m) is the cardinality of Nat.Partition m. Integer casting places it in the same arithmetic as the half coefficient.",
+      "dependencies": "The fixed theorem uses partitionCount, defined as Fintype.card of Nat.Partition. It separately supplies partitionCount 0 = 1.",
+      "hypotheses": "The positive-index premise gives n−1 ≥ 0, so (n−1).toNat preserves the shift. The separate divisibility conjunct ensures the half is exact.",
+      "nonvacuity": "At n = 1 the source displays a(1) = 2, so the first required half and the empty partition count are both one. The fixed theorem covers all indices.",
+      "quantifiers": "The congruence shares the universal signed-integer quantifier and the inclusive threshold n ≥ 1 with evenness.",
+      "scope_and_credit": "The comparison is with A000041 in the second COMMENTS item. The A359914 congruence and the Kotesovec asymptotic have separate source coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "771c25f3b0b545b9264e035b1b422d1226576f729d5891ce52e4cf5838de67a1",
+  "repository": "lean4human/L4H-20261210-111717-E0C2-oeis-a361552-literal-partition-parity",
+  "reviewer_operation": "site-review-ALgg5kucVWj_UfHE_R-F5TikK9ap2OGxjYydQwyCXm0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete second COMMENTS item is covered by the positive-index, divisibility, and shifted partition clauses. FORMULA (1), its generating-function preamble, OFFSET, and EXAMPLE identify the literal integral unit equation. The audit accounts for all signed summation indices, convergence of each coefficient, existence, uniqueness, forced constant term, and the empty partition case. The first COMMENTS item compares a different sequence at a different threshold, and the asymptotic assertion has separate attribution and scope.",
+  "source_digest": "3ec072088bd17d632a031d794837df76fae20998a7602f3fa8f3f9cfe0af74e7",
+  "target_id": "proposition"
+}
